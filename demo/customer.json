@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "page": {
+    "id": "customer-directory",
+    "name": "고객 관리",
+    "key": "customers",
+    "route": "/customers",
+    "category": "운영",
+    "description": "고객 정보를 검색하고 상세 내역을 확인합니다.",
+    "sidebar": true
+  },
+  "layout": {
+    "width": "full"
+  },
+  "state": {
+    "query": "",
+    "group": ""
+  },
+  "sources": {
+    "customers": [
+      {
+        "고객명": "윤서연",
+        "유형": "기업",
+        "이메일": "customer1@example.com",
+        "지역": "서울"
+      },
+      {
+        "고객명": "김준호",
+        "유형": "개인",
+        "이메일": "customer2@example.com",
+        "지역": "부산"
+      },
+      {
+        "고객명": "박수민",
+        "유형": "기업",
+        "이메일": "customer3@example.com",
+        "지역": "인천"
+      },
+      {
+        "고객명": "이하진",
+        "유형": "개인",
+        "이메일": "customer4@example.com",
+        "지역": "대구"
+      },
+      {
+        "고객명": "최지우",
+        "유형": "기업",
+        "이메일": "customer5@example.com",
+        "지역": "서울"
+      },
+      {
+        "고객명": "오민재",
+        "유형": "개인",
+        "이메일": "customer6@example.com",
+        "지역": "부산"
+      },
+      {
+        "고객명": "강유진",
+        "유형": "기업",
+        "이메일": "customer7@example.com",
+        "지역": "인천"
+      },
+      {
+        "고객명": "한도윤",
+        "유형": "개인",
+        "이메일": "customer8@example.com",
+        "지역": "대구"
+      }
+    ],
+    "options": ["", "기업", "개인"],
+    "results": [
+      {
+        "고객명": "윤서연",
+        "유형": "기업",
+        "이메일": "customer1@example.com",
+        "지역": "서울"
+      },
+      {
+        "고객명": "김준호",
+        "유형": "개인",
+        "이메일": "customer2@example.com",
+        "지역": "부산"
+      },
+      {
+        "고객명": "박수민",
+        "유형": "기업",
+        "이메일": "customer3@example.com",
+        "지역": "인천"
+      },
+      {
+        "고객명": "이하진",
+        "유형": "개인",
+        "이메일": "customer4@example.com",
+        "지역": "대구"
+      },
+      {
+        "고객명": "최지우",
+        "유형": "기업",
+        "이메일": "customer5@example.com",
+        "지역": "서울"
+      },
+      {
+        "고객명": "오민재",
+        "유형": "개인",
+        "이메일": "customer6@example.com",
+        "지역": "부산"
+      },
+      {
+        "고객명": "강유진",
+        "유형": "기업",
+        "이메일": "customer7@example.com",
+        "지역": "인천"
+      },
+      {
+        "고객명": "한도윤",
+        "유형": "개인",
+        "이메일": "customer8@example.com",
+        "지역": "대구"
+      }
+    ]
+  },
+  "children": [
+    {
+      "id": "node-1",
+      "type": "Heading",
+      "props": {
+        "text": "고객 관리",
+        "level": "h1"
+      },
+      "style": {},
+      "bindings": {},
+      "events": {},
+      "children": []
+    },
+    {
+      "id": "node-2",
+      "type": "Statistic",
+      "props": {
+        "label": "전체 고객 수",
+        "value": "0"
+      },
+      "style": {},
+      "bindings": {
+        "value": {
+          "kind": "source",
+          "path": "customers.length"
+        }
+      },
+      "events": {},
+      "children": []
+    },
+    {
+      "id": "node-7",
+      "type": "Row",
+      "props": {},
+      "style": {},
+      "bindings": {},
+      "events": {},
+      "children": [
+        {
+          "id": "node-3",
+          "type": "Input",
+          "props": {
+            "label": "고객명",
+            "value": "",
+            "placeholder": "이름으로 검색"
+          },
+          "style": {},
+          "bindings": {
+            "value": {
+              "kind": "state",
+              "path": "query"
+            }
+          },
+          "events": {},
+          "children": []
+        },
+        {
+          "id": "node-4",
+          "type": "Select",
+          "props": {
+            "label": "고객 유형",
+            "value": "",
+            "options": []
+          },
+          "style": {},
+          "bindings": {
+            "options": {
+              "kind": "source",
+              "path": "options"
+            },
+            "value": {
+              "kind": "state",
+              "path": "group"
+            }
+          },
+          "events": {},
+          "children": []
+        },
+        {
+          "id": "node-5",
+          "type": "Button",
+          "props": {
+            "text": "조회",
+            "variant": "Primary",
+            "submit": false
+          },
+          "style": {},
+          "bindings": {},
+          "events": {
+            "onClick": [
+              {
+                "type": "FilterData",
+                "source": "customers",
+                "target": "results",
+                "filters": [
+                  {
+                    "field": "고객명",
+                    "state": "query",
+                    "mode": "contains"
+                  },
+                  {
+                    "field": "유형",
+                    "state": "group",
+                    "mode": "equals"
+                  }
+                ]
+              }
+            ]
+          },
+          "children": []
+        },
+        {
+          "id": "node-6",
+          "type": "Button",
+          "props": {
+            "text": "초기화",
+            "variant": "Secondary",
+            "submit": false
+          },
+          "style": {},
+          "bindings": {},
+          "events": {
+            "onClick": [
+              {
+                "type": "ResetState"
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "node-8",
+      "type": "DataTable",
+      "props": {
+        "rows": [],
+        "columns": ["고객명", "유형", "이메일", "지역"]
+      },
+      "style": {},
+      "bindings": {
+        "rows": {
+          "kind": "source",
+          "path": "results"
+        }
+      },
+      "events": {
+        "onClick": [
+          {
+            "type": "OpenModal",
+            "title": "고객 상세",
+            "value": {
+              "kind": "event"
+            }
+          }
+        ]
+      },
+      "children": []
+    }
+  ]
+}
